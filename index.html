@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Наш Сервер | Главная</title>
-    <!-- Подключение шрифта, как на карте -->
+    <title>CoreWorld | Главная</title>
     <style>
         @font-face {
             font-family: 'MyFont';
-            src: url('myfont.woff2') format('woff2'); /* Укажите путь к вашему шрифту */
+            src: url('myfont.woff2') format('woff2');
             font-display: swap;
         }
 
@@ -30,8 +29,8 @@
         
         body {
             background-color: var(--bg);
-            /* Подключаем вашу картинку */
-            background-image: linear-gradient(rgba(4, 8, 12, 0.85), rgba(4, 8, 12, 0.85)), url('background.jpg');
+            /* Затемнение снижено с 0.85 до 0.5 — фон станет заметнее */
+            background-image: linear-gradient(rgba(4, 8, 12, 0.5), rgba(4, 8, 12, 0.5)), url('background.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -42,10 +41,8 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
             
-            /* Атмосферная неоновая рамка по краям (остается поверх фона) */
+            /* Атмосферная неоновая рамка по краям */
             box-shadow: inset 0 0 120px rgba(0, 199, 223, 0.08),
                         inset 0 0 24px rgba(0, 199, 223, 0.12);
             position: relative;
@@ -64,6 +61,15 @@
             background: radial-gradient(circle, rgba(0, 199, 223, 0.1) 0%, transparent 70%);
             pointer-events: none;
             z-index: 0;
+        }
+
+        /* Обёртка для центрирования контента (чтобы футер был внизу) */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
         }
 
         .container {
@@ -230,6 +236,34 @@
             box-shadow: 0 0 15px var(--accent-glow);
         }
 
+        /* --- ФУТЕР --- */
+        footer {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            background: rgba(4, 8, 12, 0.6);
+            border-top: 1px solid rgba(0, 199, 223, 0.15);
+            backdrop-filter: blur(4px);
+            color: #7a9ca3;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-top: auto;
+        }
+
+        footer .copy {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 0 0 6px var(--accent-glow);
+        }
+
+        footer .disclaimer {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
         /* Адаптив */
         @media (max-width: 600px) {
             h1 { font-size: 1.8rem; }
@@ -241,67 +275,66 @@
 </head>
 <body>
 
-    <div class="container">
-        <div>
-            <h1>Наш Сервер</h1>
-            <p class="subtitle">Добро пожаловать в мир</p>
-        </div>
-
-        <!-- Блок кнопок -->
-        <div class="buttons-grid">
-            <!-- Ссылка на карту Dynmap (замените # на URL вашей карты, если она на другом порту) -->
-            <a href="http://185.9.145.109:22060/" target="_blank" class="btn">
-                <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
-                Карта сервера
-            </a>
-
-            <!-- Ссылка на Telegram -->
-            <a href="https://t.me/ваш_канал" target="_blank" class="btn">
-                <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-                Telegram
-            </a>
-
-            <!-- Ссылка на Discord -->
-            <a href="https://discord.gg/ваш_инвайт" target="_blank" class="btn">
-                <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-                Discord
-            </a>
-        </div>
-
-        <!-- Мини-мониторинг -->
-        <div class="status-card" id="serverStatus">
-            <div class="status-indicator" id="statusIndicator"></div>
-            <div class="status-info">
-                <span class="status-text" id="statusText">Загрузка...</span>
-                <span class="player-count" id="playerCount">-- / --</span>
+    <div class="main-content">
+        <div class="container">
+            <div>
+                <h1>CoreWorld</h1>
+                <p class="subtitle">Добро пожаловать в мир</p>
             </div>
-        </div>
 
-        <!-- Блок голосования -->
-        <div class="vote-section">
-            <div class="vote-title">Голосование за сервер</div>
-            <div class="vote-buttons">
-                <!-- ЗАМЕНИТЕ ССЫЛКИ НА ВАШИ МОНИТОРИНГИ -->
-                <a href="https://monitoring1.com/vote/ваш_сервер" target="_blank" class="vote-btn">Мониторинг #1</a>
-                <a href="https://monitoring2.com/vote/ваш_сервер" target="_blank" class="vote-btn">Мониторинг #2</a>
+            <!-- Блок кнопок -->
+            <div class="buttons-grid">
+                <a href="http://185.9.145.109:22060/" target="_blank" class="btn">
+                    <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+                    Карта сервера
+                </a>
+
+                <a href="https://t.me/ваш_канал" target="_blank" class="btn">
+                    <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                    Telegram
+                </a>
+
+                <a href="https://discord.gg/ваш_инвайт" target="_blank" class="btn">
+                    <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                    Discord
+                </a>
+            </div>
+
+            <!-- Мини-мониторинг -->
+            <div class="status-card" id="serverStatus">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <div class="status-info">
+                    <span class="status-text" id="statusText">Загрузка...</span>
+                    <span class="player-count" id="playerCount">-- / --</span>
+                </div>
+            </div>
+
+            <!-- Блок голосования -->
+            <div class="vote-section">
+                <div class="vote-title">Голосование за сервер</div>
+                <div class="vote-buttons">
+                    <a href="https://monitoring1.com/vote/ваш_сервер" target="_blank" class="vote-btn">Мониторинг #1</a>
+                    <a href="https://monitoring2.com/vote/ваш_сервер" target="_blank" class="vote-btn">Мониторинг #2</a>
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- Футер -->
+    <footer>
+        <div class="copy">CoreWorld © 2024</div>
+        <div class="disclaimer">Minecraft is a trademark of Mojang and Microsoft</div>
+    </footer>
+
     <script>
-        // --- НАСТРОЙКИ ---
-        // Замените на IP вашего сервера (например, "play.myserver.ru" или "123.45.67.89:25565")
         const SERVER_IP = "185.9.145.109:30249";
 
-        // Элементы на странице
         const statusIndicator = document.getElementById('statusIndicator');
         const statusText = document.getElementById('statusText');
         const playerCount = document.getElementById('playerCount');
 
-        // Функция запроса статуса через публичный API mcstatus.io
         async function fetchServerStatus() {
             try {
-                // Используем API mcstatus.io для Java серверов
                 const response = await fetch(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}`);
                 const data = await response.json();
 
@@ -325,7 +358,6 @@
             }
         }
 
-        // Запускаем сразу при загрузке и обновляем каждые 60 секунд
         fetchServerStatus();
         setInterval(fetchServerStatus, 60000);
     </script>
