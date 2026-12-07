@@ -148,7 +148,7 @@
 
         /* Маленький бонус: при наведении иконка чуть увеличивается */
         .btn:hover svg {
-            transform: scale(0.9);
+            transform: scale(1.1);
         }
 
         /* --- Мини-мониторинг --- */
@@ -209,8 +209,9 @@
         .vote-section {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 20px; /* Чуть больше отступ от заголовка */
             align-items: center;
+            margin-top: 10px; /* Отделяем от мониторинга */
         }
 
         .vote-title {
@@ -223,27 +224,36 @@
 
         .vote-buttons {
             display: flex;
-            gap: 15px;
+            gap: 20px; /* Расстояние между кнопками */
             flex-wrap: wrap;
             justify-content: center;
         }
 
         .vote-btn {
-            padding: 10px 25px;
+            /* ↓↓↓ УВЕЛИЧИВАЕМ РАЗМЕР ↓↓↓ */
+            padding: 15px 40px;       /* Было 10px 25px */
+            font-size: 1.05rem;       /* Было 0.9rem */
+            /* ↑↑↑ */
+            
             background: rgba(0, 199, 223, 0.08);
             border: 1px solid rgba(0, 199, 223, 0.35);
-            border-radius: 8px;
+            border-radius: 12px;      /* Скругление как у главных кнопок */
             color: var(--text);
             text-decoration: none;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
+            font-weight: bold;        /* Текст стал жирнее */
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 199, 223, 0.05);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .vote-btn:hover {
             background: rgba(0, 199, 223, 0.25);
             border-color: var(--accent);
             color: var(--accent);
-            box-shadow: 0 0 15px var(--accent-glow);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px); /* Легкий подъем при наведении */
         }
 
                 /* --- ФУТЕР (аккуратный и незаметный) --- */
@@ -284,6 +294,11 @@
             .status-card { flex-direction: column; gap: 10px; padding: 15px; min-width: auto; width: 100%; }
             .status-info { align-items: center; }
             .buttons-grid { grid-template-columns: 1fr; }
+            
+            /* ↓ Уменьшаем кнопки на телефонах */
+            .btn { padding: 16px 20px; font-size: 1rem; }
+            .btn svg { width: 22px; height: 22px; }
+            .vote-btn { padding: 14px 20px; font-size: 1rem; width: 100%; } /* Кнопки голосования на всю ширину */
         }
     </style>
 </head>
