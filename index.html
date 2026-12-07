@@ -440,27 +440,56 @@
         const playerCount = document.getElementById('playerCount');
 
         async function fetchServerStatus() {
+            // Пробуем сначала основной API
             try {
                 const response = await fetch(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}`);
+                if (!response.ok) throw new Error('mcstatus.io failed');
                 const data = await response.json();
-
+                
                 if (data.online) {
-                    statusIndicator.className = 'status-indicator online';
-                    statusText.textContent = 'Сервер онлайн';
-                    statusText.style.color = '#00ff9d';
-                    playerCount.textContent = `Игроков ${data.players.online} / ${data.players.max}`;
+                    updateUI(true, data.players.online, data.players.max);
+                    return; // Успех, выходим
                 } else {
-                    statusIndicator.className = 'status-indicator offline';
-                    statusText.textContent = 'Сервер офлайн';
-                    statusText.style.color = '#ff3366';
-                    playerCount.textContent = 'Игроков 0 / 0';
+                    // Если API ответил, что офлайн, проверяем запасным
+                    throw new Error('Server offline according to primary');
                 }
             } catch (error) {
-                console.error('Ошибка при получении статуса:', error);
+                console.warn('Основной API не сработал, пробуем резервный...', error);
+            }
+
+            // Запасной API
+            try {
+                const res = await fetch(`https://minecraft-serverhub.com/api/server/${SERVER_IP}`);
+                if (!res.ok) throw new Error('Backup API failed');
+                const data = await res.json();
+                
+                if (data.online) {
+                    updateUI(true, data.players.online, data.players.max);
+                } else {
+                    updateUI(false);
+                }
+            } catch (error) {
+                console.error('Все API не отвечают', error);
+                // Если оба упали, показываем "Ошибка", а не "Офлайн"
                 statusIndicator.className = 'status-indicator offline';
-                statusText.textContent = 'Ошибка';
+                statusText.textContent = 'Ошибка проверки';
                 statusText.style.color = '#f59e0b';
-                playerCount.textContent = 'Игроков -- / --';
+                playerCount.textContent = '-- / --';
+            }
+        }
+
+        // Вспомогательная функция для обновления интерфейса
+        function updateUI(isOnline, online = 0, max = 0) {
+            if (isOnline) {
+                statusIndicator.className = 'status-indicator online';
+                statusText.textContent = 'Сервер онлайн';
+                statusText.style.color = '#00ff9d';
+                playerCount.textContent = `Игроков ${online} / ${max}`;
+            } else {
+                statusIndicator.className = 'status-indicator offline';
+                statusText.textContent = 'Сервер офлайн';
+                statusText.style.color = '#ff3366';
+                playerCount.textContent = 'Игроков 0 / 0';
             }
         }
 
