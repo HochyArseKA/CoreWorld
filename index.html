@@ -100,26 +100,30 @@
             text-transform: uppercase;
         }
 
-        /* --- Кнопки --- */
+                /* --- Кнопки --- */
         .buttons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Чуть шире минимальная ширина */
+            gap: 20px; /* Увеличили расстояние между кнопками */
+            margin-top: 15px;
         }
 
         .btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 15px 20px;
+            gap: 12px; /* Больше воздуха между иконкой и текстом */
+            
+            /* ↓↓↓ УВЕЛИЧИВАЕМ РАЗМЕР ↓↓↓ */
+            padding: 22px 30px;      /* Было 15px 20px */
+            font-size: 1.15rem;      /* Было 1rem */
+            /* ↑↑↑ */
+            
             background: var(--bg-card);
             color: var(--text);
             text-decoration: none;
             border: var(--border);
-            border-radius: 12px;
-            font-size: 1rem;
+            border-radius: 14px;     /* Чуть больше скругление */
             font-weight: bold;
             transition: all 0.3s ease;
             box-shadow: 0 0 18px rgba(0, 199, 223, 0.1);
@@ -130,15 +134,21 @@
         .btn:hover {
             background: var(--accent-soft);
             color: var(--accent);
-            box-shadow: 0 0 26px var(--accent-glow);
-            transform: translateY(-2px);
+            box-shadow: 0 0 30px var(--accent-glow); /* Свечение при наведении стало ярче */
+            transform: translateY(-3px);             /* Кнопка поднимается чуть выше */
             border-color: var(--accent);
         }
 
         .btn svg {
-            width: 20px;
-            height: 20px;
+            width: 26px;  /* Было 20px */
+            height: 26px; /* Было 20px */
             fill: currentColor;
+            transition: transform 0.3s ease; /* Плавная анимация иконки */
+        }
+
+        /* Маленький бонус: при наведении иконка чуть увеличивается */
+        .btn:hover svg {
+            transform: scale(0.9);
         }
 
         /* --- Мини-мониторинг --- */
@@ -236,32 +246,36 @@
             box-shadow: 0 0 15px var(--accent-glow);
         }
 
-        /* --- ФУТЕР --- */
+                /* --- ФУТЕР (аккуратный и незаметный) --- */
         footer {
             position: relative;
             z-index: 1;
             width: 100%;
-            padding: 20px;
+            padding: 15px 20px; /* Уменьшили высоту */
             text-align: center;
-            background: rgba(4, 8, 12, 0.6);
-            border-top: 1px solid rgba(0, 199, 223, 0.15);
-            backdrop-filter: blur(4px);
-            color: #7a9ca3;
-            font-size: 0.8rem;
+            
+            /* Убрали плотный фон, оставили лишь легкую вуаль */
+            background: rgba(4, 8, 12, 0.3);
+            border-top: 1px solid rgba(0, 199, 223, 0.08); /* Линия стала едва заметной */
+            backdrop-filter: blur(2px);
+            
+            color: #5a7a82; /* Приглушенный серо-голубой цвет вместо яркого */
+            font-size: 0.75rem;
             letter-spacing: 1px;
             margin-top: auto;
         }
 
         footer .copy {
-            color: var(--accent);
-            font-weight: bold;
-            margin-bottom: 5px;
-            text-shadow: 0 0 6px var(--accent-glow);
+            color: rgba(0, 199, 223, 0.7); /* Голубой, но с прозрачностью (не кричит) */
+            font-weight: normal; /* Убрали жирность */
+            margin-bottom: 3px;
+            text-shadow: none; /* Убрали неоновое свечение */
         }
 
         footer .disclaimer {
-            font-size: 0.75rem;
-            opacity: 0.7;
+            font-size: 0.7rem;
+            opacity: 0.5; /* Сделали текст про Mojang еще более бледным */
+            color: #7a9ca3;
         }
 
         /* Адаптив */
