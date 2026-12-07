@@ -283,7 +283,7 @@
     <script>
         // --- НАСТРОЙКИ ---
         // Замените на IP вашего сервера (например, "play.myserver.ru" или "123.45.67.89:25565")
-        const SERVER_IP = "YOUR_SERVER_IP";
+        const SERVER_IP = "185.9.145.109:30249";
 
         // Элементы на странице
         const statusIndicator = document.getElementById('statusIndicator');
@@ -311,7 +311,7 @@
             } catch (error) {
                 console.error('Ошибка при получении статуса:', error);
                 statusIndicator.className = 'status-indicator offline';
-                statusText.textContent = 'Ошибка查询';
+                statusText.textContent = 'Ошибка';
                 statusText.style.color = '#f59e0b';
                 playerCount.textContent = '-- / --';
             }
