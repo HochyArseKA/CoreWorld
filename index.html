@@ -100,27 +100,31 @@
             text-transform: uppercase;
         }
 
-                /* --- Плашка с IP --- */
+        /* --- Плашка с IP --- */
         .ip-container {
             display: flex;
             justify-content: center;
-            margin-top: 10px;
-            margin-bottom: 10px;
+            /* ↓↓↓ Убираем лишние отступы, так как gap в .container уже разделяет блоки */
+            margin-top: -10px;    /* Подтягиваем вверх к подзаголовку */
+            margin-bottom: -5px;  /* Подтягиваем вниз к кнопкам */
         }
 
         .ip-box {
             background: var(--bg-card);
             border: var(--border);
             border-radius: 12px;
-            padding: 12px 24px;
+            
+            /* ↓↓↓ Уменьшаем внутренние отступы ↓↓↓ */
+            padding: 8px 20px; /* Было 12px 24px */
+            
             display: inline-flex;
             align-items: center;
-            gap: 15px;
+            gap: 10px; /* Чуть меньше расстояние между иконкой и текстом */
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 0 18px rgba(0, 199, 223, 0.15);
             backdrop-filter: blur(8px);
-            user-select: none; /* Чтобы текст не выделялся при клике */
+            user-select: none;
         }
 
         .ip-box:hover {
