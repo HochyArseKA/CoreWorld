@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наш Сервер | Главная</title>
+    <!-- Подключение шрифта, как на карте -->
+    <style>
+        @font-face {
+            font-family: 'MyFont';
+            src: url('myfont.woff2') format('woff2'); /* Укажите путь к вашему шрифту */
+            font-display: swap;
+        }
+
+        :root {
+            --accent: #00c7df;
+            --accent-glow: rgba(0, 199, 223, 0.55);
+            --accent-soft: rgba(0, 199, 223, 0.12);
+            --bg: #04080c;
+            --bg-card: rgba(6, 12, 18, 0.88);
+            --border: 1px solid rgba(0, 199, 223, 0.45);
+            --text: #d8f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'MyFont', 'Consolas', 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* Атмосферная неоновая рамка по краям */
+            box-shadow: inset 0 0 120px rgba(0, 199, 223, 0.08),
+                        inset 0 0 24px rgba(0, 199, 223, 0.12);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Фоновое свечение */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vh;
+            background: radial-gradient(circle, rgba(0, 199, 223, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 900px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--accent);
+            font-size: 2.5rem;
+            text-shadow: 0 0 14px var(--accent-glow), 0 0 4px var(--accent);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: #7a9ca3;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Кнопки --- */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 20px;
+            background: var(--bg-card);
+            color: var(--text);
+            text-decoration: none;
+            border: var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 18px rgba(0, 199, 223, 0.1);
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+            box-shadow: 0 0 26px var(--accent-glow);
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* --- Мини-мониторинг --- */
+        .status-card {
+            background: var(--bg-card);
+            border: var(--border);
+            border-radius: 22px;
+            padding: 20px 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 0 auto;
+            box-shadow: 0 0 24px rgba(0, 199, 223, 0.2);
+            backdrop-filter: blur(8px);
+            min-width: 300px;
+        }
+
+        .status-indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #555;
+            box-shadow: 0 0 10px #555;
+            transition: all 0.3s ease;
+        }
+
+        .status-indicator.online {
+            background: #00ff9d;
+            box-shadow: 0 0 15px #00ff9d;
+        }
+
+        .status-indicator.offline {
+            background: #ff3366;
+            box-shadow: 0 0 15px #ff3366;
+        }
+
+        .status-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .status-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .player-count {
+            color: var(--accent);
+            font-size: 0.9rem;
+            text-shadow: 0 0 6px var(--accent-glow);
+        }
+
+        /* --- Голосование --- */
+        .vote-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .vote-title {
+            color: var(--accent);
+            font-size: 1.1rem;
+            text-shadow: 0 0 8px var(--accent-glow);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .vote-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .vote-btn {
+            padding: 10px 25px;
+            background: rgba(0, 199, 223, 0.08);
+            border: 1px solid rgba(0, 199, 223, 0.35);
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .vote-btn:hover {
+            background: rgba(0, 199, 223, 0.25);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .status-card { flex-direction: column; gap: 10px; padding: 15px; min-width: auto; width: 100%; }
+            .status-info { align-items: center; }
+            .buttons-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div>
+            <h1>Наш Сервер</h1>
+            <p class="subtitle">Добро пожаловать в мир</p>
+        </div>
+
+        <!-- Блок кнопок -->
+        <div class="buttons-grid">
+            <!-- Ссылка на карту Dynmap (замените # на URL вашей карты, если она на другом порту) -->
+            <a href="/" target="_blank" class="btn">
+                <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+                Карта сервера
+            </a>
+
+            <!-- Ссылка на Telegram -->
+            <a href="https://t.me/ваш_канал" target="_blank" class="btn">
+                <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                Telegram
+            </a>
+
+            <!-- Ссылка на Discord -->
+            <a href="https://discord.gg/ваш_инвайт" target="_blank" class="btn">
+                <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                Discord
+            </a>
+        </div>
+
+        <!-- Мини-мониторинг -->
+        <div class="status-card" id="serverStatus">
+            <div class="status-indicator" id="statusIndicator"></div>
+            <div class="status-info">
+                <span class="status-text" id="statusText">Загрузка...</span>
+                <span class="player-count" id="playerCount">-- / --</span>
+            </div>
+        </div>
+
+        <!-- Блок голосования -->
+        <div class="vote-section">
+            <div class="vote-title">Голосование за сервер</div>
+            <div class="vote-buttons">
+                <!-- ЗАМЕНИТЕ ССЫЛКИ НА ВАШИ МОНИТОРИНГИ -->
+                <a href="https://monitoring1.com/vote/ваш_сервер" target="_blank" class="vote-btn">Мониторинг #1</a>
+                <a href="https://monitoring2.com/vote/ваш_сервер" target="_blank" class="vote-btn">Мониторинг #2</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- НАСТРОЙКИ ---
+        // Замените на IP вашего сервера (например, "play.myserver.ru" или "123.45.67.89:25565")
+        const SERVER_IP = "YOUR_SERVER_IP";
+
+        // Элементы на странице
+        const statusIndicator = document.getElementById('statusIndicator');
+        const statusText = document.getElementById('statusText');
+        const playerCount = document.getElementById('playerCount');
+
+        // Функция запроса статуса через публичный API mcstatus.io
+        async function fetchServerStatus() {
+            try {
+                // Используем API mcstatus.io для Java серверов
+                const response = await fetch(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}`);
+                const data = await response.json();
+
+                if (data.online) {
+                    statusIndicator.className = 'status-indicator online';
+                    statusText.textContent = 'Сервер онлайн';
+                    statusText.style.color = '#00ff9d';
+                    playerCount.textContent = `${data.players.online} / ${data.players.max}`;
+                } else {
+                    statusIndicator.className = 'status-indicator offline';
+                    statusText.textContent = 'Сервер офлайн';
+                    statusText.style.color = '#ff3366';
+                    playerCount.textContent = '0 / 0';
+                }
+            } catch (error) {
+                console.error('Ошибка при получении статуса:', error);
+                statusIndicator.className = 'status-indicator offline';
+                statusText.textContent = 'Ошибка查询';
+                statusText.style.color = '#f59e0b';
+                playerCount.textContent = '-- / --';
+            }
+        }
+
+        // Запускаем сразу при загрузке и обновляем каждые 60 секунд
+        fetchServerStatus();
+        setInterval(fetchServerStatus, 60000);
+    </script>
+</body>
+</html>
